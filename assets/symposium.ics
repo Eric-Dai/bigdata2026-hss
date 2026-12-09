@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BigData High School Symposium//Event Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bigdata-2026-high-school-symposium-20261217@bigdataieee.org
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:IEEE BigData 2026 High School Symposium
+LOCATION:Sheraton Phoenix Downtown\, 340 N 3rd St\, Phoenix\, AZ 85004
+URL:https://bigdataieee.org/BigData2026/high-school-symposium/
+END:VEVENT
+END:VCALENDAR

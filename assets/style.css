@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light;
+  --ink: #000;
+  --paper: #fff;
+  --line: #ccc;
+  --navy: #153969;
+  --blue: #175ca8;
+  --serif: "Iowan Old Style", "Baskerville", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+.wrap { width: min(55rem, calc(100% - 2.5rem)); margin-inline: auto; }
+
+/* All links retain native navigation, email and download behavior. */
+a {
+  display: inline-block;
+  max-width: 100%;
+  padding: .5rem .95rem;
+  border-radius: 3px;
+  color: inherit;
+  font-size: .94rem;
+  font-weight: 550;
+  line-height: 1.45;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.actions a, footer a, .skip { background: var(--blue); color: #fff; }
+.skip { position: absolute; z-index: 3; left: 1rem; top: .5rem; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 76rem;
+  margin: auto;
+  padding: .7rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem 1rem;
+}
+nav ul, .actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li { margin: 0; }
+nav a { font-size: .88rem; padding: .35rem .7rem; }
+.site-name { color: var(--navy); font-family: var(--serif); font-weight: 700; font-size: 1rem; }
+
+header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #303339;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: clamp(20rem, 31vw, 30rem);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+header::before {
+  content: "";
+  position: absolute;
+  /* The visitor mark begins in the bottom tenth of the original photo. */
+  inset: 0 0 -15%;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, transparent 18%, rgb(0 0 0 / .2) 45%, rgb(0 0 0 / .72) 87%),
+    url("./phoenix-sunset.png") center 18% / cover no-repeat;
+}
+.banner-title {
+  max-width: 100%;
+  padding: .85rem clamp(1rem, 2.5vw, 2rem);
+  text-shadow: 0 2px 5px rgb(0 0 0 / .8);
+}
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+h1 { margin: 0; font-size: clamp(2.1rem, 4.1vw, 3.25rem); font-weight: 800; text-wrap: balance; }
+h1 span { display: block; margin-bottom: .4rem; font: 750 1.05rem/1.4 system-ui, sans-serif; }
+header p { margin: .8rem 0 0; font-weight: 650; }
+
+main { padding-block: 2.25rem 3rem; }
+section { scroll-margin-top: 5rem; }
+section + section { margin-top: 2.25rem; }
+h2 { margin: 0 0 .85rem; padding-bottom: .4rem; border-bottom: 1px solid var(--ink); font-size: 1.65rem; }
+h3 { margin: 1.4rem 0 .5rem; font-size: 1.2rem; }
+p, ul { margin: .6rem 0; }
+ul { padding-left: 1.35rem; }
+main li + li { margin-top: .22rem; }
+.actions { margin: .8rem 0 0; }
+address { font-style: normal; }
+.chairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr));
+  gap: 2rem 2.75rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+.chairs article { padding: 1rem .5rem; }
+.chairs img {
+  display: block;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 1rem;
+  object-fit: cover;
+  border: 6px solid white;
+  border-radius: 50%;
+  box-shadow: 0 3px 16px rgb(0 0 0 / .1);
+}
+.chairs h3 { margin: .375rem 0; font: 800 1.625rem/1.25 system-ui, sans-serif; }
+.chairs p { margin: .25rem 0; font-style: italic; }
+footer { background: var(--paper); border-top: 1px solid var(--line); padding: 1rem 0; text-align: center; }
+
+@media (max-width: 64rem) {
+  nav { position: static; }
+  section { scroll-margin-top: 1rem; }
+}
+@media (max-width: 40rem) {
+  .nav-inner { padding: .6rem 1rem; }
+  nav ul { column-gap: .35rem; }
+  nav a { padding: .35rem .55rem; }
+  .wrap { width: calc(100% - 2rem); }
+}
